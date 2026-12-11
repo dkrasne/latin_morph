@@ -394,8 +394,12 @@ else:
 
         if questions_asked and len([item for item in questions_asked if item["pos"] == "verbal adj." and "correct" in item]) > 0:
             
-            ptc_df = pd.json_normalize([item for item in questions_asked if item["pos"] == "verbal adj." and "correct" in item]).replace({None: "-", pd.NA: "-", "nan": "-", "None": "-"})
-#            st.write(ptc_df)
+            ptc_df = (
+                pd.json_normalize([item for item in questions_asked if item["pos"] == "verbal adj." and "correct" in item])
+                .reindex(columns=["pos","word","answer","correct","id.ptc_type","id.gender","id.number","id.case","id.conj","id.irreg"])
+                .replace({None: "-", pd.NA: "-", "nan": "-", "None": "-"})
+                )
+            # st.write(ptc_df)
             dfs["ptc_df"] = ptc_df
 
             if len(ptc_df) > 0:
