@@ -177,8 +177,14 @@ def gen_question():
     # st.write(last_q)
     
     if questions_asked and len(pronoun_qs_answered) > 0:
-        pronoun_df = pd.json_normalize(pronoun_qs_answered).replace({None: "-", pd.NA: "-", "nan": "-", "None": "-"})
-        #st.write(pronoun_df)
+        pronoun_df = (
+            pd.json_normalize(pronoun_qs_answered)
+                .reindex(columns=["pos","word","answer","correct","id.case","id.num","id.gender"])
+                .replace({None: "-", pd.NA: "-", "nan": "-", "None": "-"})
+            )
+        # st.write(pronoun_df)
+
+
         dfs["pronoun_df"] = pronoun_df
         if len(pronoun_df) > 0:
             pronoun_df_wrong_indiv = pronoun_df.copy().groupby([col for col in pronoun_df.columns if col not in ["pos","answer","correct"]]) \
